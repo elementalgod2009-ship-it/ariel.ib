@@ -1,0 +1,540 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Ariel (Cap. III) — Lengua A: Literatura IB</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,400&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --navy: #0f2537;
+      --slate: #4a5c6a;
+      --ivory: #f8f6f0;
+      --paper: #ffffff;
+      --gold: #b59449;
+      --border: #d9d3c5;
+      --text: #1c242b;
+      --ok: #1f6f50;
+      --warn: #9c2b2e;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: 'Inter', system-ui, sans-serif;
+      background: var(--ivory);
+      color: var(--text);
+      line-height: 1.6;
+    }
+    header {
+      background: var(--navy);
+      color: #f4f1ea;
+      padding: 1.5rem;
+      border-bottom: 4px solid var(--gold);
+    }
+    .wrap { max-width: 1040px; margin: 0 auto; padding: 1.25rem; }
+    .meta { font-size: 0.85rem; letter-spacing: 0.04em; text-transform: uppercase; color: #e2cfa0; }
+    h1 { margin: 0.25rem 0 0.75rem; font-family: 'Playfair Display', Georgia, serif; font-size: 1.8rem; }
+    .pills { display: flex; flex-wrap: wrap; gap: 0.5rem; margin-bottom: 0.9rem; }
+    .pill {
+      border: 1px solid rgba(226, 207, 160, 0.45);
+      padding: 0.2rem 0.65rem;
+      border-radius: 999px;
+      font-size: 0.8rem;
+      color: #f4f1ea;
+    }
+    .goal-box { display: flex; flex-wrap: wrap; gap: 0.5rem; align-items: center; }
+    .goal-box input {
+      flex: 1; min-width: 240px;
+      padding: 0.55rem 0.75rem;
+      border-radius: 6px;
+      border: 1px solid var(--gold);
+      background: #17354e;
+      color: #fff;
+    }
+    nav {
+      display: flex; gap: 0.5rem; flex-wrap: wrap;
+      background: var(--paper);
+      border-bottom: 1px solid var(--border);
+      padding: 0.65rem 1.25rem;
+      position: sticky; top: 0; z-index: 10;
+    }
+    .tab-btn {
+      padding: 0.5rem 0.95rem;
+      border: 1px solid var(--border);
+      background: var(--ivory);
+      color: var(--navy);
+      border-radius: 6px;
+      cursor: pointer;
+      font-weight: 600;
+    }
+    .tab-btn.active { background: var(--navy); color: #fff; border-color: var(--navy); }
+    .panel { display: none; }
+    .panel.active { display: block; }
+    .card {
+      background: var(--paper);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 1.25rem;
+      margin-bottom: 1rem;
+    }
+    .controls { display: flex; flex-wrap: wrap; gap: 0.5rem; align-items: center; margin-bottom: 1rem; }
+    button {
+      padding: 0.45rem 0.8rem;
+      border-radius: 6px;
+      border: 1px solid var(--navy);
+      background: var(--navy);
+      color: #fff;
+      cursor: pointer;
+      font-weight: 500;
+    }
+    button.secondary { background: transparent; color: var(--navy); }
+    .reader-text { font-family: 'Playfair Display', Georgia, serif; font-size: 1.08rem; }
+    .reader-text.theme-white { background: #fff; color: #1c242b; }
+    .reader-text.theme-dark { background: #161d24; color: #e8e6df; }
+    .passage { border-left: 3px solid var(--gold); padding-left: 1rem; margin-bottom: 1.25rem; }
+    .passage-hdr { font-family: 'Inter', sans-serif; font-size: 0.82rem; font-weight: 700; color: var(--slate); margin-bottom: 0.35rem; }
+    mark.poetica { background: #fff0b8; padding: 0 2px; }
+    mark.modernismo { background: #dcebfa; padding: 0 2px; }
+    mark.intertexto { background: #e5def7; padding: 0 2px; }
+    .moment { margin-bottom: 1rem; }
+    .step-item { display: flex; gap: 0.6rem; align-items: flex-start; margin: 0.45rem 0; }
+    textarea, input[type="text"], select {
+      width: 100%;
+      padding: 0.5rem 0.65rem;
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      font-family: inherit;
+      margin-top: 0.25rem;
+    }
+    .grid-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 0.85rem; }
+    .hud { display: flex; flex-wrap: wrap; gap: 1rem; font-weight: 600; margin-bottom: 0.85rem; }
+    .opt-btn {
+      display: block; width: 100%; text-align: left;
+      margin: 0.4rem 0; padding: 0.7rem 0.9rem;
+      background: var(--ivory); color: var(--text); border: 1px solid var(--border);
+    }
+    .opt-btn.correct { background: #e4f4ec; border-color: var(--ok); color: var(--ok); }
+    .opt-btn.wrong { background: #fbe9e9; border-color: var(--warn); color: var(--warn); }
+    .feedback { margin-top: 0.75rem; padding: 0.75rem; border-radius: 6px; background: var(--ivory); border-left: 3px solid var(--navy); }
+    pre.preview { white-space: pre-wrap; background: var(--ivory); padding: 0.9rem; border-radius: 6px; border: 1px solid var(--border); }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="wrap">
+      <div class="meta">Lengua A: Literatura — Programa del Diploma del IB</div>
+      <h1>Capítulo III de <em>Ariel</em> — José Enrique Rodó</h1>
+      <div class="pills">
+        <span class="pill">Concepto: Cultura</span>
+        <span class="pill">Concepto: Perspectiva</span>
+        <span class="pill">Concepto: Transformación</span>
+        <span class="pill">Criterio A</span>
+        <span class="pill">Criterio B</span>
+      </div>
+      <div class="goal-box">
+        <label for="goalInput"><strong>Objetivo de aprendizaje:</strong></label>
+        <input id="goalInput" type="text" placeholder="Escribe tu objetivo para el análisis del Capítulo III..." />
+        <button id="saveGoalBtn" type="button">Guardar</button>
+      </div>
+    </div>
+  </header>
+
+  <nav>
+    <button class="tab-btn active" data-tab="lectura">Lectura y Análisis (pp. 50–59)</button>
+    <button class="tab-btn" data-tab="estrategia">Módulo 1: Mi Estrategia</button>
+    <button class="tab-btn" data-tab="juego">Módulo 2: Juego Interactivo</button>
+  </nav>
+
+  <main class="wrap">
+    <!-- LECTURA -->
+    <section id="lectura" class="panel active">
+      <div class="card">
+        <div class="controls">
+          <button id="fontMinus" class="secondary" type="button">A-</button>
+          <button id="fontPlus" class="secondary" type="button">A+</button>
+          <button data-theme="ivory" class="secondary" type="button">Marfil</button>
+          <button data-theme="white" class="secondary" type="button">Blanco</button>
+          <button data-theme="dark" class="secondary" type="button">Noche</button>
+          <button data-hl="all" class="secondary" type="button">Todo</button>
+          <button data-hl="poetica" class="secondary" type="button">Función poética</button>
+          <button data-hl="modernismo" class="secondary" type="button">Modernismo</button>
+          <button data-hl="intertexto" class="secondary" type="button">Intertextualidad</button>
+        </div>
+        <div id="reader" class="reader-text">
+          <div class="passage">
+            <div class="passage-hdr">Páginas 50–51 · Unidad humana y crítica al utilitarismo</div>
+            <p>«[...] un ejemplar <mark class="poetica">no mutilado de la humanidad</mark>, en el que ninguna noble facultad del espíritu quede obliterada [...]» <mark class="intertexto">«“Hay una profesión universal, que es la de hombre”, ha dicho admirablemente Guyau.»</mark> Frente a ello, Rodó advierte: «Cuando cierto falsísimo y vulgarizado concepto de la educación, que la imagina subordinada exclusivamente al fin utilitario, se empeña en mutilar [...]».</p>
+          </div>
+          <div class="passage">
+            <div class="passage-hdr">Páginas 52–53 · Especialización y «milagro griego»</div>
+            <p>Se denuncian los espíritus <mark class="intertexto">«“muy capaces bajo un único aspecto y monstruosamente ineptos bajo todos los otros”»</mark> (Comte) y se idealiza <mark class="modernismo">«La belleza incomparable de Atenas, lo imperecedero del modelo legado por sus manos de diosa»</mark>, de donde nace <mark class="poetica">«el milagro griego, una inimitable y encantadora mezcla de animación y de serenidad, una primavera del espíritu humano, una sonrisa de la historia»</mark>.</p>
+          </div>
+          <div class="passage">
+            <div class="passage-hdr">Páginas 54–56 · Libertad interior, apólogo y sala secreta</div>
+            <p>«No entreguéis nunca a la utilidad o a la pasión sino una parte de vosotros.» En el apólogo del rey oriental: <mark class="modernismo">«Mercaderes de Ofir, buhoneros de Damasco, cruzaban a toda hora [...]»</mark>, pero <mark class="poetica">«como copo de nieve que invade un nido tibia»</mark> se abre la estancia oculta donde <mark class="modernismo">«Graves cariátides custodiaban las puertas de marfil en la actitud del silenciario»</mark>.</p>
+          </div>
+          <div class="passage">
+            <div class="passage-hdr">Páginas 57–59 · Reino interior, Cleanto y cierre</div>
+            <p>«[...] y se bruñían en la meditación sus pensamientos como las guijas lavadas por la espuma [...]» <mark class="poetica">«Yo doy al cuento el escenario de vuestro reino interior.»</mark> Con <mark class="intertexto">Cleanto</mark> y el cierre antinómico —<mark class="modernismo">«ya a la actividad mercantil, como en Fenicia; ya a la guerra, como en Esparta; ya al misticismo»</mark>—, culmina en <mark class="poetica">«¡la contemplación ideal, el ocio antiguo, la impenetrable estancia de mi cuento!»</mark>.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- MODULO 1 -->
+    <section id="estrategia" class="panel">
+      <div class="card">
+        <h2>Mi estrategia de lectura (pp. 50–59)</h2>
+        <div id="strategyContainer"></div>
+        <div class="grid-2">
+          <div>
+            <label for="newMoment">Momento</label>
+            <select id="newMoment">
+              <option value="antes">Antes de la lectura</option>
+              <option value="durante">Durante la lectura</option>
+              <option value="despues">Después de la lectura</option>
+            </select>
+          </div>
+          <div>
+            <label for="newStepText">Nuevo paso o pregunta guía</label>
+            <input id="newStepText" type="text" placeholder="Ej. Contrastar la cita de Guyau con el cierre de la p. 59" />
+          </div>
+        </div>
+        <div class="controls" style="margin-top:0.75rem;">
+          <button id="addStepBtn" type="button">Agregar paso</button>
+          <button id="saveStrategyBtn" type="button">Guardar estrategia</button>
+          <button id="copyPreviewBtn" class="secondary" type="button">Copiar vista previa</button>
+        </div>
+        <h3>Vista previa para compartir</h3>
+        <pre id="strategyPreview" class="preview"></pre>
+      </div>
+    </section>
+
+    <!-- MODULO 2 -->
+    <section id="juego" class="panel">
+      <div class="card">
+        <h2>Juego interactivo: Comprueba la lectura</h2>
+        <div class="controls">
+          <label>Nivel:
+            <select id="levelFilter" style="width:auto; display:inline-block;">
+              <option value="ALL">Todos</option>
+              <option value="Literal">Literal</option>
+              <option value="Inferencial">Inferencial</option>
+              <option value="Estético-Modernista">Función poética / Modernismo</option>
+              <option value="Crítico">Crítico-valorativo</option>
+            </select>
+          </label>
+          <label><input id="timerToggle" type="checkbox" /> Temporizador (25 s)</label>
+          <button id="restartGameBtn" class="secondary" type="button">Reiniciar partida</button>
+        </div>
+        <div class="hud">
+          <span>Puntaje: <span id="scoreEl">0</span></span>
+          <span>Racha: <span id="streakEl">0</span></span>
+          <span>Vidas: <span id="livesEl">3</span></span>
+          <span>Tiempo: <span id="timerEl">—</span></span>
+        </div>
+        <div id="gameArea"></div>
+      </div>
+
+      <div class="card">
+        <h3>Editor de preguntas (se guarda en el navegador)</h3>
+        <div class="grid-2">
+          <div>
+            <label for="qLevel">Nivel</label>
+            <select id="qLevel">
+              <option value="Literal">Literal</option>
+              <option value="Inferencial">Inferencial</option>
+              <option value="Estético-Modernista">Función poética / Modernismo</option>
+              <option value="Crítico">Crítico-valorativo</option>
+            </select>
+          </div>
+          <div>
+            <label for="qCorrect">Índice correcta (0–3)</label>
+            <input id="qCorrect" type="text" value="0" />
+          </div>
+        </div>
+        <label for="qText">Pregunta</label>
+        <input id="qText" type="text" placeholder="Redacta una pregunta sobre las pp. 50–59..." />
+        <div class="grid-2">
+          <input id="qOpt0" type="text" placeholder="Opción 0" />
+          <input id="qOpt1" type="text" placeholder="Opción 1" />
+          <input id="qOpt2" type="text" placeholder="Opción 2" />
+          <input id="qOpt3" type="text" placeholder="Opción 3" />
+        </div>
+        <label for="qFeedback">Retroalimentación</label>
+        <input id="qFeedback" type="text" placeholder="Explica la evidencia textual..." />
+        <div class="controls" style="margin-top:0.75rem;">
+          <button id="addQuestionBtn" type="button">Añadir pregunta</button>
+          <button id="resetQuestionsBtn" class="secondary" type="button">Restaurar base</button>
+        </div>
+        <ul id="questionList"></ul>
+      </div>
+    </section>
+  </main>
+
+  <script>
+    const GOAL_KEY = 'ariel_ib_goal_v1';
+    const STRAT_KEY = 'ariel_ib_strat_v1';
+    const Q_KEY = 'ariel_ib_questions_v1';
+
+    // Pestañas
+    document.querySelectorAll('.tab-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+        document.querySelectorAll('.panel').forEach(p => p.classList.remove('active'));
+        btn.classList.add('active');
+        document.getElementById(btn.dataset.tab).classList.add('active');
+      });
+    });
+
+    // Objetivo
+    const goalInput = document.getElementById('goalInput');
+    goalInput.value = localStorage.getItem(GOAL_KEY) || '';
+    document.getElementById('saveGoalBtn').addEventListener('click', () => {
+      localStorage.setItem(GOAL_KEY, goalInput.value.trim());
+      alert('Objetivo guardado.');
+    });
+
+    // Controles de lectura
+    const reader = document.getElementById('reader');
+    let fontSize = 1.08;
+    document.getElementById('fontPlus').onclick = () => { fontSize = Math.min(1.5, +(fontSize + 0.08).toFixed(2)); reader.style.fontSize = fontSize + 'rem'; };
+    document.getElementById('fontMinus').onclick = () => { fontSize = Math.max(0.9, +(fontSize - 0.08).toFixed(2)); reader.style.fontSize = fontSize + 'rem'; };
+    document.querySelectorAll('[data-theme]').forEach(b => b.addEventListener('click', () => {
+      reader.classList.remove('theme-white', 'theme-dark');
+      if (b.dataset.theme === 'white') reader.classList.add('theme-white');
+      if (b.dataset.theme === 'dark') reader.classList.add('theme-dark');
+    }));
+    document.querySelectorAll('[data-hl]').forEach(b => b.addEventListener('click', () => {
+      const mode = b.dataset.hl;
+      reader.querySelectorAll('mark').forEach(m => {
+        m.style.opacity = (mode === 'all' || m.classList.contains(mode)) ? '1' : '0.25';
+      });
+    }));
+
+    // Módulo 1: Estrategia
+    const defaultStrat = {
+      antes: [
+        { text: 'Activar saberes sobre modernismo y cita de Guyau (p. 50).', done: false, note: '' }
+      ],
+      durante: [
+        { text: 'Rastrear el tránsito del utilitarismo (pp. 51–52) al milagro griego (p. 53).', done: false, note: '' },
+        { text: 'Anotar el contraste entre el alcázar y la estancia oculta (pp. 55–57).', done: false, note: '' }
+      ],
+      despues: [
+        { text: 'Vincular Cleanto y el cierre (pp. 58–59) con una Cuestión Global del IB.', done: false, note: '' }
+      ]
+    };
+    let strat = JSON.parse(localStorage.getItem(STRAT_KEY) || 'null') || defaultStrat;
+
+    function renderStrategy() {
+      const box = document.getElementById('strategyContainer');
+      const labels = { antes: 'Antes de la lectura', durante: 'Durante la lectura', despues: 'Después de la lectura' };
+      box.innerHTML = '';
+      ['antes', 'durante', 'despues'].forEach(m => {
+        const div = document.createElement('div');
+        div.className = 'moment';
+        div.innerHTML = `<h3>${labels[m]}</h3>`;
+        strat[m].forEach((item, idx) => {
+          const row = document.createElement('div');
+          row.className = 'step-item';
+          const cb = document.createElement('input');
+          cb.type = 'checkbox'; cb.checked = item.done;
+          cb.onchange = () => { strat[m][idx].done = cb.checked; updatePreview(); };
+          const inner = document.createElement('div');
+          inner.style.flex = '1';
+          inner.innerHTML = `<strong>${item.text}</strong>`;
+          const ta = document.createElement('textarea');
+          ta.rows = 2; ta.placeholder = 'Tu nota o cita...'; ta.value = item.note || '';
+          ta.oninput = () => { strat[m][idx].note = ta.value; updatePreview(); };
+          inner.appendChild(ta);
+          row.append(cb, inner);
+          div.appendChild(row);
+        });
+        box.appendChild(div);
+      });
+      updatePreview();
+    }
+
+    function updatePreview() {
+      const goal = goalInput.value.trim() || '(Sin objetivo definido)';
+      const lines = [`OBJETIVO IB: ${goal}`, ''];
+      ['antes', 'durante', 'despues'].forEach(m => {
+        lines.push(`== ${m.toUpperCase()} ==`);
+        strat[m].forEach(i => lines.push(`[${i.done ? 'x' : ' '}] ${i.text}${i.note ? ' — Nota: ' + i.note : ''}`));
+        lines.push('');
+      });
+      document.getElementById('strategyPreview').textContent = lines.join('\n');
+    }
+
+    document.getElementById('addStepBtn').onclick = () => {
+      const m = document.getElementById('newMoment').value;
+      const t = document.getElementById('newStepText').value.trim();
+      if (!t) return;
+      strat[m].push({ text: t, done: false, note: '' });
+      document.getElementById('newStepText').value = '';
+      renderStrategy();
+    };
+    document.getElementById('saveStrategyBtn').onclick = () => {
+      localStorage.setItem(STRAT_KEY, JSON.stringify(strat));
+      alert('Estrategia guardada.');
+    };
+    document.getElementById('copyPreviewBtn').onclick = () => {
+      navigator.clipboard?.writeText(document.getElementById('strategyPreview').textContent);
+      alert('Vista previa copiada.');
+    };
+
+    // Módulo 2: Juego
+    const baseQuestions = [
+      {
+        level: 'Literal',
+        text: 'En la p. 50, ¿qué cita de Guyau respalda la unidad humana antes de la especialización?',
+        options: ['«“Hay una profesión universal, que es la de hombre”»', '«“El arte es un espejo en el camino”»', '«“La utilidad funda la moral”»', '«“Solo el Estado define el alma”»'],
+        correct: 0,
+        feedback: 'En la p. 50, Rodó cita a Guyau para sostener el destino común antes de los oficios.'
+      },
+      {
+        level: 'Inferencial',
+        text: '¿Qué función cumple la estancia oculta del rey (pp. 55–57) frente al alcázar?',
+        options: ['Representa el recogimiento interior frente a la dispersión', 'Niega toda hospitalidad pública', 'Convierte el cuento en sátira mercantil', 'Elimina el valor de la memoria'],
+        correct: 0,
+        feedback: 'La oposición espacial simboliza la necesidad de proteger la vida interior y contemplativa.'
+      },
+      {
+        level: 'Estético-Modernista',
+        text: '¿Qué rasgo modernista destaca en la evocación de Atenas (pp. 52–53)?',
+        options: ['Idealización helénica y ritmo plástico («milagro griego»)', 'Estilo periodístico sin metáforas', 'Rechazo explícito a toda antigüedad', 'Uso de diálogo dramático coloquial'],
+        correct: 0,
+        feedback: 'Rodó combina cadencia prosística, helenismo y metáforas luminosas.'
+      },
+      {
+        level: 'Crítico',
+        text: 'Para un comentario IB (Criterio B), ¿qué tensión crítica admite el ideal de las pp. 52–59?',
+        options: ['Su fuerza retórica frente a posibles sesgos elitistas o de época', 'Que carece de toda referencia cultural', 'Que condena la lectura en voz alta', 'Que no menciona ningún autor'],
+        correct: 0,
+        feedback: 'Valorar la eficacia estética sin ignorar los límites históricos del discurso eleva el Criterio B.'
+      }
+    ];
+    let questions = JSON.parse(localStorage.getItem(Q_KEY) || 'null') || baseQuestions;
+    let pool = [], idxQ = 0, score = 0, streak = 0, lives = 3, timerId = null, timeLeft = 25, answered = false;
+
+    function startGame() {
+      clearInterval(timerId);
+      const lvl = document.getElementById('levelFilter').value;
+      pool = lvl === 'ALL' ? [...questions] : questions.filter(q => q.level === lvl);
+      if (!pool.length) pool = [...questions];
+      idxQ = 0; score = 0; streak = 0; lives = 3;
+      renderHUD();
+      renderQuestion();
+    }
+
+    function renderHUD() {
+      document.getElementById('scoreEl').textContent = score;
+      document.getElementById('streakEl').textContent = streak;
+      document.getElementById('livesEl').textContent = lives;
+    }
+
+    function renderQuestion() {
+      clearInterval(timerId);
+      answered = false;
+      const area = document.getElementById('gameArea');
+      if (lives <= 0 || idxQ >= pool.length) {
+        area.innerHTML = `<div class="feedback"><strong>Fin de la partida.</strong> Puntaje final: ${score}.</div>`;
+        document.getElementById('timerEl').textContent = '—';
+        return;
+      }
+      const q = pool[idxQ];
+      area.innerHTML = `<p><strong>[${q.level}]</strong> ${q.text}</p>`;
+      q.options.forEach((opt, i) => {
+        const b = document.createElement('button');
+        b.className = 'opt-btn';
+        b.type = 'button';
+        b.textContent = opt;
+        b.onclick = () => checkAnswer(i, b);
+        area.appendChild(b);
+      });
+      if (document.getElementById('timerToggle').checked) {
+        timeLeft = 25;
+        document.getElementById('timerEl').textContent = timeLeft + 's';
+        timerId = setInterval(() => {
+          timeLeft--;
+          document.getElementById('timerEl').textContent = timeLeft + 's';
+          if (timeLeft <= 0) { clearInterval(timerId); checkAnswer(-1, null); }
+        }, 1000);
+      } else {
+        document.getElementById('timerEl').textContent = '—';
+      }
+    }
+
+    function checkAnswer(chosen, btn) {
+      if (answered) return;
+      answered = true;
+      clearInterval(timerId);
+      const q = pool[idxQ];
+      const btns = document.querySelectorAll('#gameArea .opt-btn');
+      btns.forEach((b, i) => {
+        b.disabled = true;
+        if (i === q.correct) b.classList.add('correct');
+      });
+      let msg = '';
+      if (chosen === q.correct) {
+        streak++;
+        score += 100 + streak * 20;
+        msg = '¡Correcto! ';
+      } else {
+        streak = 0;
+        lives--;
+        if (btn) btn.classList.add('wrong');
+        msg = 'Revisa la evidencia. ';
+      }
+      renderHUD();
+      const fb = document.createElement('div');
+      fb.className = 'feedback';
+      fb.innerHTML = `${msg}${q.feedback}<br/><br/><button type="button" id="nextQBtn">Siguiente</button>`;
+      document.getElementById('gameArea').appendChild(fb);
+      document.getElementById('nextQBtn').onclick = () => { idxQ++; renderQuestion(); };
+    }
+
+    function renderQuestionList() {
+      const ul = document.getElementById('questionList');
+      ul.innerHTML = '';
+      questions.forEach((q, i) => {
+        const li = document.createElement('li');
+        li.textContent = `[${q.level}] ${q.text} `;
+        const del = document.createElement('button');
+        del.type = 'button'; del.className = 'secondary'; del.textContent = 'Eliminar';
+        del.onclick = () => { questions.splice(i, 1); localStorage.setItem(Q_KEY, JSON.stringify(questions)); renderQuestionList(); startGame(); };
+        li.appendChild(del);
+        ul.appendChild(li);
+      });
+    }
+
+    document.getElementById('addQuestionBtn').onclick = () => {
+      const text = document.getElementById('qText').value.trim();
+      const opts = [0,1,2,3].map(i => document.getElementById('qOpt' + i).value.trim());
+      const correct = Math.max(0, Math.min(3, parseInt(document.getElementById('qCorrect').value, 10) || 0));
+      const feedback = document.getElementById('qFeedback').value.trim() || 'Verifica el pasaje correspondiente.';
+      if (!text || opts.some(o => !o)) return alert('Completa pregunta y 4 opciones.');
+      questions.push({ level: document.getElementById('qLevel').value, text, options: opts, correct, feedback });
+      localStorage.setItem(Q_KEY, JSON.stringify(questions));
+      ['qText','qOpt0','qOpt1','qOpt2','qOpt3','qFeedback'].forEach(id => document.getElementById(id).value = '');
+      renderQuestionList();
+      startGame();
+    };
+    document.getElementById('resetQuestionsBtn').onclick = () => {
+      questions = [...baseQuestions];
+      localStorage.setItem(Q_KEY, JSON.stringify(questions));
+      renderQuestionList();
+      startGame();
+    };
+    document.getElementById('levelFilter').onchange = startGame;
+    document.getElementById('restartGameBtn').onclick = startGame;
+
+    renderStrategy();
+    renderQuestionList();
+    startGame();
+  </script>
+</body>
+</html>
